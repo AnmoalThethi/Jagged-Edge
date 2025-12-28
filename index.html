@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Jagged Frontier: AI & Productivity</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #0f172a;
+            --accent: #06b6d4;
+            --text-light: #f8fafc;
+            --text-dark: #1e293b;
+            --bg-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        /* --- Header & Hero --- */
+        header {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1e3a8a 100%);
+            color: var(--text-light);
+            padding: 4rem 1rem 6rem;
+            text-align: center;
+            clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #60a5fa, #22d3ee);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .instructions-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .instructions-title {
+            font-weight: bold;
+            color: var(--accent);
+            text-transform: uppercase;
+            font-size: 0.875rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        /* --- Breadcrumbs --- */
+        .breadcrumb-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px -5px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .breadcrumb-list {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+            overflow-x: auto;
+            padding: 0 1rem;
+        }
+
+        .breadcrumb-item a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            border-radius: 2rem;
+            transition: var(--transition);
+        }
+
+        .breadcrumb-item a:hover, .breadcrumb-item a.active {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .breadcrumb-separator {
+            color: #cbd5e1;
+        }
+
+        /* --- Main Content --- */
+        main {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            scroll-margin-top: 80px;
+            border-bottom: 1px dashed #cbd5e1;
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            color: var(--secondary);
+            margin-bottom: 1rem;
+        }
+
+        .section-desc {
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Interaction: Flip Cards (Glossary) --- */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .flip-card {
+            background-color: transparent;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.1);
+            border-radius: 1rem;
+        }
+
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            border-radius: 1rem;
+        }
+
+        .flip-card-front {
+            background-color: var(--card-bg);
+            color: var(--secondary);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+        }
+
+        .term-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hover-hint {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            transform: rotateY(180deg);
+            text-align: left;
+            align-items: flex-start;
+        }
+
+        .term-def {
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* --- Interaction: Accordion (Quiz) --- */
+        .quiz-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .accordion-item {
+            background: white;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .accordion-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion-header {
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem;
+            background: none;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+
+        .accordion-header span {
+            max-width: 90%;
+        }
+
+        .icon-plus {
+            font-size: 1.5rem;
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-header.active .icon-plus {
+            transform: rotate(45deg);
+            color: #ef4444;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background-color: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+        }
+
+        .accordion-body {
+            padding: 1.5rem;
+            color: #475569;
+            line-height: 1.7;
+            border-left: 4px solid var(--accent);
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary);
+            color: #94a3b8;
+            padding: 3rem 1rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .creator-note a {
+            color: var(--accent);
+            text-decoration: none;
+            border-bottom: 1px solid transparent;
+            transition: 0.3s;
+        }
+
+        .creator-note a:hover {
+            color: white;
+            border-bottom-color: white;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .breadcrumb-list { gap: 1rem; padding: 0.5rem; }
+            .breadcrumb-item a span { display: none; }
+            .breadcrumb-item a::after { content: attr(data-label); display: inline; }
+            .section-title { font-size: 1.75rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="home">
+        <h1>The AI Frontier</h1>
+        <p class="subtitle">Navigating Generative AI and Skilled Worker Productivity</p>
+        
+        <div class="instructions-box">
+            <span class="instructions-title">Study Guide Objectives</span>
+            <p style="margin-bottom: 1rem;">This interactive guide unpacks the "Jagged Technological Frontier" of AI. Understand the paradoxes of performance, explore new user archetypes, and master the strategies for integrating AI into high-skill workflows.</p>
+            <span class="instructions-title">How to Use</span>
+            <p>Navigate using the breadcrumb bar below. <strong>Hover over cards</strong> in the Glossary to flip them for definitions. <strong>Click on questions</strong> in the Quiz to reveal the answers.</p>
+        </div>
+    </header>
+
+    <!-- Breadcrumb Navigation -->
+    <nav class="breadcrumb-nav">
+        <ul class="breadcrumb-list">
+            <li class="breadcrumb-item">
+                <a href="#home" class="active">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M8.707 1.5a1 1 0 0 0-1.414 0L.646 8.146a.5.5 0 0 0 .708.708L2 8.207V13.5A1.5 1.5 0 0 0 3.5 15h9a1.5 1.5 0 0 0 1.5-1.5V8.207l.646.647a.5.5 0 0 0 .708-.708L13 5.793V2.5a.5.5 0 0 0-.5-.5h-1a.5.5 0 0 0-.5.5v1.293L8.707 1.5Z"/></svg>
+                    Home
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="#glossary">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M3 0h10a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2v-1h1v1a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v1H1V2a2 2 0 0 1 2-2z"/><path d="M1 5v-.5a.5.5 0 0 1 1 0V5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0V8h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1zm0 3v-.5a.5.5 0 0 1 1 0v.5h.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1 0-1H1z"/></svg>
+                    Key Concepts
+                </a>
+            </li>
+            <li class="breadcrumb-item">
+                <a href="#quiz">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 16 16"><path d="M9.05.435c-.58-.58-1.52-.58-2.1 0L.436 6.95c-.58.58-.58 1.519 0 2.098l6.516 6.516c.58.58 1.519.58 2.098 0l6.516-6.516c.58-.58.58-1.519 0-2.098L9.05.435zM8 4c.535 0 .954.462.9.995l-.35 3.507a.552.552 0 0 1-1.1 0L7.1 4.995A.905.905 0 0 1 8 4zm.002 6a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/></svg>
+                    Knowledge Quiz
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Section 1: Glossary (Flip Cards) -->
+        <section id="glossary">
+            <div class="section-header">
+                <h2 class="section-title">Glossary of Key Terms</h2>
+                <p class="section-desc">Hover over the cards below to reveal the definitions of the core concepts from the study.</p>
+            </div>
+            
+            <div class="glossary-grid">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">🦄</div>
+                            <h3 class="term-title">Centaurs</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">Centaurs</h3>
+                            <p class="term-def">A category of AI users who divide and delegate their activities, assigning some tasks entirely to the AI and keeping others for themselves. This represents a strategic separation of labor.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">🤖</div>
+                            <h3 class="term-title">Cyborgs</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">Cyborgs</h3>
+                            <p class="term-def">A category of AI users who fully integrate their task flow with AI, continually interacting with the technology throughout their process. They weave AI into every step.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">🏔️</div>
+                            <h3 class="term-title">Jagged Frontier</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">Jagged Technological Frontier</h3>
+                            <p class="term-def">The uneven boundary delineating what AI can and cannot do effectively. It is "jagged" because it is often not obvious to skilled workers which tasks fall inside or outside of AI's reliable capabilities.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">🔄</div>
+                            <h3 class="term-title">Role Reconfiguration</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">Role Reconfiguration</h3>
+                            <p class="term-def">The process of investigating specific tasks to determine which are within the "jagged frontier" and which are outside, then restructuring roles and workflows to maximize efficiency.</p>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Card 5 -->
+                 <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">✅</div>
+                            <h3 class="term-title">Inside the Frontier</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">"Inside the Frontier" Task</h3>
+                            <p class="term-def">Tasks designed to fall within the AI's capabilities (e.g., creative product ideation). In the study, AI assistance boosted performance by up to 42.5% for these tasks.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="card-icon">❌</div>
+                            <h3 class="term-title">Outside the Frontier</h3>
+                            <div class="hover-hint">Hover to define</div>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3 style="margin-bottom: 1rem;">"Outside the Frontier" Task</h3>
+                            <p class="term-def">Tasks just outside the AI's capabilities where it is likely to make errors. In the study, using AI for these tasks resulted in a performance decrease of up to 19 percentage points.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Quiz (Accordion) -->
+        <section id="quiz">
+            <div class="section-header">
+                <h2 class="section-title">Productivity Quiz</h2>
+                <p class="section-desc">Test your understanding of the study findings. Click on a question to slide down and reveal the answer.</p>
+            </div>
+
+            <div class="quiz-container">
+                <!-- Q1 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>1. What is the potential performance increase for highly skilled workers on tasks within the AI's capabilities?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            According to the study, generative AI can improve a highly skilled worker's performance by nearly <strong>40%</strong> compared to workers who do not use it. Specifically, performance increases of 38% were seen for GPT-4 users, rising to 42.5% for those who also received an overview.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>2. What happens to performance when AI is used for tasks "outside the frontier"?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Worker performance drops significantly. The study measured an average performance <strong>decrease of 19 percentage points</strong> when AI was used for tasks outside its reliable capabilities.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>3. How does the study define the "jagged technological frontier"?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            It refers to the boundary between tasks that AI can perform well and those it cannot. It is "jagged" because this boundary is uneven and often not obvious to skilled workers without experimentation.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>4. How did the impact differ between lower-skilled and top-skilled participants "inside the frontier"?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Participants in the lower half of assessed skills saw a much larger performance jump (43%) compared to those in the top half (17%). This suggests AI acts as a leveler, helping lower performers catch up.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>5. Describe the error observed in the "outside the frontier" task.</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Participants tended to "switch off their brains" and blindly follow AI recommendations. This led to a higher likelihood of adopting incorrect answers generated by the AI.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>6. What paradoxical improvement occurred even when the AI recommendation was incorrect?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            The <strong>quality of the participant's justification</strong> for their recommendation improved. This indicates that workers still applied cognitive effort to the <em>explanation</em>, even if the underlying conclusion (based on AI) was wrong.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>7. What are the two user archetypes observed?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            <strong>Centaurs:</strong> Users who divide and delegate tasks (AI does X, human does Y).<br>
+                            <strong>Cyborgs:</strong> Users who fully integrate AI, interacting with it continually throughout the workflow.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>8. What organizational practice helps workers understand AI capabilities?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Implementing an <strong>onboarding phase</strong>. This allows workers to experiment, receive feedback, and learn where the AI performs well versus where it fails.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>9. How can leaders encourage "role reconfiguration"?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            Leaders can encourage people from different positions to experiment together to find the most productive structure, investigating which tasks in a process belong to AI and which to humans.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div class="accordion-item">
+                    <button class="accordion-header">
+                        <span>10. What culture should leaders foster to ensure quality?</span>
+                        <div class="icon-plus">+</div>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-body">
+                            A culture of <strong>accountability</strong>. Workers must be able to explain their process and ensure work meets standards without simply citing "generative AI" as the source.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p class="creator-note">
+            Page created by <a href="https://www.linkedin.com/in/anmoal-singh-thethi/" target="_blank">Anmoal Singh Thethi</a>
+        </p>
+        <p style="font-size: 0.8rem; margin-top: 1rem; opacity: 0.6;">
+            Based on the study "Generative AI and Skilled Worker Productivity".
+        </p>
+    </footer>
+
+    <script>
+        // Accordion Logic
+        const accordions = document.querySelectorAll('.accordion-header');
+
+        accordions.forEach(accordion => {
+            accordion.addEventListener('click', function() {
+                // Toggle active class
+                this.classList.toggle('active');
+                
+                // Toggle panel
+                const panel = this.nextElementSibling;
+                if (panel.style.maxHeight) {
+                    panel.style.maxHeight = null;
+                } else {
+                    panel.style.maxHeight = panel.scrollHeight + "px";
+                }
+
+                // Optional: Close other panels
+                accordions.forEach(otherAccordion => {
+                    if (otherAccordion !== this && otherAccordion.classList.contains('active')) {
+                        otherAccordion.classList.remove('active');
+                        otherAccordion.nextElementSibling.style.maxHeight = null;
+                    }
+                });
+            });
+        });
+
+        // Breadcrumb Active State Logic
+        const sections = document.querySelectorAll('section, header');
+        const navLinks = document.querySelectorAll('.breadcrumb-item a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
